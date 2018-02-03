@@ -1,4 +1,4 @@
-Welcome to the Mynt wiki! Pick one of these topics to get started:
+Welcome to the Mynt wiki! This wiki contains additional development information and links to important information regarding the Mynt trade bot. Missing something in this wiki? Let us know through an issue and we will see if we can sort it out.
 
 * [Configuration](https://github.com/sthewissen/Mynt/wiki/Configuration)
 * [Indicators](https://github.com/sthewissen/Mynt/wiki/Indicators)
