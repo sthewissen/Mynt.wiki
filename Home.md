@@ -1,5 +1,7 @@
 Welcome to the Mynt wiki! This wiki contains additional development information and links to important information regarding the Mynt trade bot. Missing something in this wiki? Let us know through an issue and we will see if we can sort it out.
 
+* [Installation (Azure)](https://github.com/sthewissen/Mynt/wiki/Installation-(Azure))
+* [Installation (Local)](https://github.com/sthewissen/Mynt/wiki/Installation-(Local))
 * [Configuration](https://github.com/sthewissen/Mynt/wiki/Configuration)
 * [Indicators](https://github.com/sthewissen/Mynt/wiki/Indicators)
 * [Strategies](https://github.com/sthewissen/Mynt/wiki/Strategies)
