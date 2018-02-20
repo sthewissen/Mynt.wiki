@@ -29,4 +29,6 @@ This is pretty simple. The only thing you need to do is to set the `TableStorage
 
 ## Publishing Mynt to Azure
 
-Under construction 🚧
+I'm no fan of letting people **right click > Publish** in Visual Studio, however it is one of the simpler methods of deploying an Azure Functions project. Simply login to your Azure subscription and select an existing Azure Functions app. Then the only thing that is left is to click **Publish**.
+
+![](https://github.com/sthewissen/Mynt/blob/master/img/azure_vspublish.png?raw=true)
