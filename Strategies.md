@@ -4,7 +4,9 @@ At the heart of this bot sit the strategies. These are all implementations of th
 - `TradeAdvice.Buy` - This is a buy signal
 - `TradeAdvice.Hold` - This is the signal to do absolutely nothing.
 
-Within this preparation method you are free to use any type of indicator you want to determine what action to take at a specific moment in time. A sample strategy that uses a Simple Moving Average crossover looks like this:
+Within this preparation method you are free to use any type of indicator you want to determine what action to take at a specific moment in time.
+
+## Sample strategy
 
     public class SmaCrossover : BaseStrategy
     {
