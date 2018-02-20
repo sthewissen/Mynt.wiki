@@ -38,6 +38,7 @@ Within this preparation method you are free to use any type of indicator you wan
                 return result;
             }
         }
+
         public override ITradeAdvice Forecast(List<Candle> candles)
         {
             return Prepare(candles).LastOrDefault();
