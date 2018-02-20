@@ -1,1 +1,30 @@
-Under construction.
+The primary way to run the Mynt bot is by hosting it on Windows Azure. This is how it was originally designed to work but there are other ways to run it as well. This article describes setting up the bot to run on Windows Azure. If you don't have an Azure account yet, [create one for free now](https://azure.microsoft.com)!
+
+![](https://github.com/sthewissen/Mynt/blob/master/img/azure_frontpage.png?raw=true)
+
+## Creating the Azure resources for Mynt
+
+When your account is activated you can visit the [Azure Portal](https://portal.azure.com) and start using your subscription! To run the Mynt bot it is advised to run it in a **Resource Group**. This is a grouping that enables you to separate different things you're running in Azure into logical groups.
+
+![](https://github.com/sthewissen/Mynt/blob/master/img/azure_createresourcegroup.png?raw=true)
+
+To create a Resource Group you need to provide a **unique** name. You can also decide where in this big world we live in your bot is running. Pick a location that matches your actual location and create the resource group. 
+
+![](https://github.com/sthewissen/Mynt/blob/master/img/azure_addcomponents.png?raw=true)
+
+Next up we need to create a few additional things:
+
+* A **Functions App** that will hold our Azure Functions code
+* A **Storage Account** that will hold our logging and serve as a data storage for our trade data
+
+Hit the add button in your Resource Group and add a **Functions App**. When creating the Functions App you are also able to create the Storage Account right there on the spot. The Service Plan you see in the screenshot above is also created as soon as you create a Functions App. This should be everything you need to set up on the Azure side of things.
+
+![](https://github.com/sthewissen/Mynt/blob/master/img/azure_createfunctionsapp.png?raw=true)
+
+## Configuring Mynt to use your Azure resources
+
+Under construction 🚧
+
+## Publishing Mynt to Azure
+
+Under construction 🚧
