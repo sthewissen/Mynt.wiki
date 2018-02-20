@@ -23,7 +23,7 @@ Hit the add button in your Resource Group and add a **Functions App**. When crea
 
 ## Configuring Mynt to use your Azure resources
 
-This is pretty simple. The only thing you need is to set the `TableStorageConnectionString` in the `Constants.cs` file. You can get this string from your **Storage Account** in Azure by clicking **Access Keys** and copying the first key in there.
+This is pretty simple. The only thing you need to do is to set the `TableStorageConnectionString` in the `Constants.cs` file. You can get this string from your **Storage Account** in Azure by clicking **Access Keys** and copying the first key in there.
 
 ![](https://github.com/sthewissen/Mynt/blob/master/img/azure_setting.png?raw=true)
 
