@@ -1,4 +1,4 @@
-The primary way to run the Mynt bot is by hosting it on Windows Azure. This is how it was originally designed to work but there are other ways to run it as well. This article describes setting up the bot to run on Windows Azure. If you don't have an Azure account yet, [create one for free now](https://azure.microsoft.com)!
+The primary way to run the Mynt bot is by hosting it on Windows Azure. This is how it was originally designed to work but there are [other ways](https://github.com/sthewissen/Mynt/wiki/Installation-(Local)) to run it as well. This article describes setting up the bot to run on Windows Azure. If you don't have an Azure account yet, [create one for free now](https://azure.microsoft.com)!
 
 ![](https://github.com/sthewissen/Mynt/blob/master/img/azure_frontpage.png?raw=true)
 
