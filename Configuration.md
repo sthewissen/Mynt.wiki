@@ -1,10 +1,70 @@
 There are a few settings you can configure to alter the behavior of the bot. These settings are stored in the `Constants.cs` file in the **Core** project. Azure Functions does not yet support some sort of configuration file that you can use locally and deploy to Azure so for now this will have to do.
 
-| Setting | Description |
-| ------- | ------ |
-| `IsDryRunning` | This variable defines whether or not the bot is performing actual live trades. When dry-running the entire process is handled as it would be in a live scenario, but there is no actual communication with an exchange happening. |
-| `BittrexApiKey` | The API key to use to communicate with Bittrex. |
-| `BittrexApiSecret` | The secret key to use to communicate with Bittrex. |
+### IsDryRunning (bool)
+
+This variable defines whether or not the bot is performing actual live trades. When dry-running the entire process is handled as it would be in a live scenario, but there is no actual communication with an exchange happening. However, because no actual order IDs are created the whole selling part can't retrieve any orders to check up on. Dry running can mainly be used to check which things would be bought, however the `NotifyOnlyTradeManager` would probably suit this scenario better.
+
+```
+public const bool IsDryRunning = false;
+```
+
+### BittrexApiKey and BittrexApiSecret (string)
+
+The API key and the secret key to use to communicate with Bittrex. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
+
+```
+// Bittrex settings
+public const string BittrexApiKey = "";
+public const string BittrexApiSecret = "";
+```
+
+### BinanceApiKey and BinanceApiSecret (string)
+
+The API key and the secret key to use to communicate with Binance. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
+
+```
+// Binance settings
+public const string BinanceApiKey = "";
+public const string BinanceApiSecret = "";
+```
+
+### Azure-related settings
+
+This section contains the connection string used to connect to the Azure Table Storage used to store the trade data. This is a required section because otherwise the bot doesn't have any place to store our trade data. It also allows you to define names for both the Order table and the Trader table.
+
+```
+// Azure settings (string)
+public const string TableStorageConnectionString = "DefaultEndpointsProtocol=https;AccountName=***;AccountKey=***;BlobEndpoint=https://***.blob.core.windows.net/;QueueEndpoint=https://***.queue.core.windows.net/;TableEndpoint=https://***.table.core.windows.net/;FileEndpoint=https://***.file.core.windows.net/;";
+public const string OrderTableName = "orders";
+public const string TraderTableName = "traders";
+```
+
+### Trader settings
+Decides how many trader instances you want to be running simultaneously. It also defines how many each trader should use as its stake amount. Each trader will take the given amount off your stack and trade with that amount in its own bubble. That way none of your other funds are touched.
+
+```
+// Trader settings
+public const int MaxNumberOfConcurrentTrades = 2;
+public const double AmountOfBtcToInvestPerTrader = 0.01;
+```
+
+### Coin blacklist & whitelist (List<string>)
+A list of market names to never trade on and a list of markets we always want to check for trades. You only need to specify the base currency here, because the bot can decide how to format the actual currency depending on the exchange you're going to use.
+
+```
+// These are the markets we don't want to trade on
+public static readonly List<string> MarketBlackList = new List<string>() {
+   "XVG", "TRX", "BCC" // Wasa wasa wasa wasa...
+};
+   
+// These are the markets we want to trade on regardless of volume
+public static readonly List<string> AlwaysTradeList = new List<string>() {
+   "VEN", "OMG", "NEO", "XRP", "LSK", "ETH", "LTC", "ARK"
+};
+```
+
+UNDER CONSTRUCTION...
+
 | `MaxNumberOfConcurrentTrades` | The maximum number of concurrent trades the trader will perform. |
 | `AmountOfBtcToInvestPerTrader` | The amount of BTC each trader has at its disposal to invest. |
 | `TransactionFeePercentage` | The transaction fee percentage for the exchange we're using, for Bittrex this is 0,25%. |
@@ -12,9 +72,3 @@ There are a few settings you can configure to alter the behavior of the bot. The
 | `MinimumAmountOfVolume` | Setting this to `0` means we will not look at volume and only look at our `AlwaysTradeList`. Setting this to any value higher than `0` means we will get a list of markets currently trading a volume above this value and analyze those for buy signals. |
 | `AskLastBalance` | Sets the bidding price. A value of 0.0 will use the ask price, 1.0 will use the last price and values between those interpolate between ask and last price. Using the ask price will guarantee quick success in bid, but the bot will also end up paying more then would probably have been necessary. |
 | `ReturnOnInvestment` | A list of duration and profit pairs. The duration is a value in minutes and the profit is a double containing a percentage. This list is used to define constraints such as "Sell when 5 minutes have passed and profit is at 3%". |
-| `MarketBlackList` | A list of market names to never trade on (e.g. "BTC-XVG"). |
-| `AlwaysTradeList` | A list of market names to always trade on (e.g. "BTC-OMG"). |
-| `StopLossAnchors` | A list of percentages at which we want to lock in profit. Basically these function as a trailing stop loss. When profit reaches one of these percentages the stop loss is adjusted to this value. That way when profit drops below that we immediately sell. |
-| `AzureStorageConnection` | The connection to the Azure Table Storage used to store our data. |
-| `OrderTableName` | The table name for the Order table. |
-| `BalanceTableName` | The table name for the Balance table. |
