@@ -49,9 +49,14 @@ public const double AmountOfBtcToInvestPerTrader = 0.01;
 ```
 
 ### Coin blacklist & whitelist and only trade list (`List<string>`)
-A list of market names to never trade on and a list of markets we always want to check for trades. You only need to specify the base currency here, because the bot can decide how to format the actual currency depending on the exchange you're going to use. If there is a subset of coins you want to trade you can use the `OnlyTradeList` setting. When there are coins listed here they will be the only coins that will be traded.
+A list of market names to never trade on and a list of markets we always want to check for trades. You only need to specify the base currency here, because the bot can decide how to format the actual currency depending on the exchange you're going to use. If there is a subset of coins you want to trade you can use the `OnlyTradeList` setting. When there are coins listed here they will be the only coins that will be traded. You can also define a minimum amount of volume that needs to be traded to filter the list of coins further.
 
 ```
+// Setting this to 0 means we will not look at volume and only look at our AlwaysTradeList. 
+// Setting this to any value higher than 0 means we will get a list of markets currently
+// trading a volume above this value and analyze those for buy signals.
+public int MinimumAmountOfVolume { get; set; } = 150;
+
 // These are the markets we don't want to trade on
 public static readonly List<string> MarketBlackList = new List<string>() {
    "XVG", "TRX", "BCC" // Wasa wasa wasa wasa...
@@ -81,10 +86,22 @@ public double TrailingStopStartingPercentage = 0.02;
 public double TrailingStopPercentage = 0.05;
 ```
 
+### Buy-in settings
+There are a few settings related to placing your buy order. Depending on the chosen strategy these can be used. The options for defining your buy-in are:
+
+* Ask/last balance - A value of 0.0 will use the ask price, 1.0 will use the last price and values between those interpolate between ask and last price. Using the ask price will guarantee quick success in bid, but the bot will also end up paying more then would probably have been necessary.
+* Percentage below current bid - Uses a percentage below the current bid as defined by `BuyInPricePercentage`.
+* Match current bid - Matches the current bid.
+* Signal candle close - Uses the close of the signal candle defined by the strategy as buy price.
+
+```
+public BuyInPriceStrategy BuyInPriceStrategy = Enums.BuyInPriceStrategy.SignalCandleClose;
+public double AskLastBalance = 0.2;
+public double BuyInPricePercentage = 0.002;
+```
+
 UNDER CONSTRUCTION...
 
 | `TransactionFeePercentage` | The transaction fee percentage for the exchange we're using, for Bittrex this is 0,25%. |
-| `StopLossPercentage` | The amount of profit at which we mitigate our losses and stop a trade (e.g. `-0.03` for a loss of 3%). |
-| `MinimumAmountOfVolume` | Setting this to `0` means we will not look at volume and only look at our `AlwaysTradeList`. Setting this to any value higher than `0` means we will get a list of markets currently trading a volume above this value and analyze those for buy signals. |
 | `AskLastBalance` | Sets the bidding price. A value of 0.0 will use the ask price, 1.0 will use the last price and values between those interpolate between ask and last price. Using the ask price will guarantee quick success in bid, but the bot will also end up paying more then would probably have been necessary. |
 | `ReturnOnInvestment` | A list of duration and profit pairs. The duration is a value in minutes and the profit is a double containing a percentage. This list is used to define constraints such as "Sell when 5 minutes have passed and profit is at 3%". |
