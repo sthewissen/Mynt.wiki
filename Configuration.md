@@ -106,10 +106,10 @@ public double BuyInPricePercentage = 0.002;
 We all need our trades to sell eventually. How will we make any profit if we don't? To sell your trades you have a few settings you can use. You can immediately place a sell order at a specific profit percentage by using `ImmediatelyPlaceSellOrder` and `ImmediatelyPlaceSellOrderAtProfit`. Another way to take your profits is by using the return on investment functionality. The duration is a value in minutes and the profit is a double containing a percentage. This list is used to define constraints such as "Sell when 5 minutes have passed and profit is at 3%". 
 
 ```
-public bool ImmediatelyPlaceSellOrder { get; set; } = false;
-public double ImmediatelyPlaceSellOrderAtProfit { get; set; } = 0.02;
+public bool ImmediatelyPlaceSellOrder = false;
+public double ImmediatelyPlaceSellOrderAtProfit = 0.02;
 
-public List<(int Duration, double Profit)> ReturnOnInvestment { get; set; } = new List<ValueTuple<int, double>>()
+public List<(int Duration, double Profit)> ReturnOnInvestment = new List<ValueTuple<int, double>>()
 {
     new ValueTuple<int, double>(1440, 0.02),
 };
