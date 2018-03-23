@@ -48,8 +48,8 @@ public const int MaxNumberOfConcurrentTrades = 2;
 public const double AmountOfBtcToInvestPerTrader = 0.01;
 ```
 
-### Coin blacklist & whitelist (List<string>)
-A list of market names to never trade on and a list of markets we always want to check for trades. You only need to specify the base currency here, because the bot can decide how to format the actual currency depending on the exchange you're going to use.
+### Coin blacklist & whitelist and only trade list (List<string>)
+A list of market names to never trade on and a list of markets we always want to check for trades. You only need to specify the base currency here, because the bot can decide how to format the actual currency depending on the exchange you're going to use. If there is a subset of coins you want to trade you can use the `OnlyTradeList` setting. When there are coins listed here they will be the only coins that will be traded.
 
 ```
 // These are the markets we don't want to trade on
@@ -60,6 +60,11 @@ public static readonly List<string> MarketBlackList = new List<string>() {
 // These are the markets we want to trade on regardless of volume
 public static readonly List<string> AlwaysTradeList = new List<string>() {
    "VEN", "OMG", "NEO", "XRP", "LSK", "ETH", "LTC", "ARK"
+};
+
+// These are the markets we want to trade on regardless of volume
+public List<string> OnlyTradeList { get; set; } = new List<string>() {
+   "VEN"
 };
 ```
 
