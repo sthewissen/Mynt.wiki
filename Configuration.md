@@ -40,12 +40,13 @@ public const string TraderTableName = "traders";
 ```
 
 ### Trader settings
-Decides how many trader instances you want to be running simultaneously. It also defines how many each trader should use as its stake amount. Each trader will take the given amount off your stack and trade with that amount in its own bubble. That way none of your other funds are touched.
+Decides how many trader instances you want to be running simultaneously. It also defines how many each trader should use as its stake amount. Each trader will take the given amount off your stack and trade with that amount in its own bubble. That way none of your other funds are touched. Buy orders that aren't filled at the next buy cycle can be cancelled automatically.
 
 ```
 // Trader settings
 public const int MaxNumberOfConcurrentTrades = 2;
 public const double AmountOfBtcToInvestPerTrader = 0.01;
+public bool CancelUnboughtOrdersEachCycle = true;
 ```
 
 ### Coin blacklist & whitelist and only trade list (`List<string>`)
@@ -73,7 +74,7 @@ public List<string> OnlyTradeList { get; set; } = new List<string>() {
 };
 ```
 ### Stop-loss options
-There are a few options to limit your losses. You can provide a default stop loss percentage at which point the trade will be abandoned by using the `StopLossPercentage` variable. You can also enable a trailing stop, which starts when the profit percentage set for the `TrailingStopStartingPercentage` variable is reached. For each X percent profit (as defined in the `TrailingStopPercentage` variable) the trailing stop is increased.
+There are a few options to limit your losses. You can provide a default stop loss percentage at which point the trade will be abandoned by using the `StopLossPercentage` variable. You can also enable a trailing stop, which starts when the profit percentage set for the `TrailingStopStartingPercentage` variable is reached. For each X percent profit (as defined in the `TrailingStopPercentage` variable) the trailing stop is increased. You can also tell the bot to put an initial stop at the low of the signal candle as defined by the strategy you use.
 
 ```
 // If we go below this profit percentage, we sell immediately.
@@ -84,15 +85,16 @@ public double StopLossPercentage = -0.07;
 public bool EnableTrailingStop = true;
 public double TrailingStopStartingPercentage = 0.02;
 public double TrailingStopPercentage = 0.05;
+public bool PlaceFirstStopAtSignalCandleLow = false;
 ```
 
 ### Buy-in settings
 There are a few settings related to placing your buy order. Depending on the chosen strategy these can be used. The options for defining your buy-in are:
 
-* Ask/last balance - A value of 0.0 will use the ask price, 1.0 will use the last price and values between those interpolate between ask and last price. Using the ask price will guarantee quick success in bid, but the bot will also end up paying more then would probably have been necessary.
-* Percentage below current bid - Uses a percentage below the current bid as defined by `BuyInPricePercentage`.
-* Match current bid - Matches the current bid.
-* Signal candle close - Uses the close of the signal candle defined by the strategy as buy price.
+* **Ask/last balance** - A value of 0.0 will use the ask price, 1.0 will use the last price and values between those interpolate between ask and last price. Using the ask price will guarantee quick success in bid, but the bot will also end up paying more then would probably have been necessary.
+* **Percentage below current bid** - Uses a percentage below the current bid as defined by `BuyInPricePercentage`.
+* **Match current bid** - Matches the current bid.
+* **Signal candle close** - Uses the close of the signal candle defined by the strategy as buy price.
 
 ```
 public BuyInPriceStrategy BuyInPriceStrategy = Enums.BuyInPriceStrategy.SignalCandleClose;
@@ -100,8 +102,15 @@ public double AskLastBalance = 0.2;
 public double BuyInPricePercentage = 0.002;
 ```
 
-UNDER CONSTRUCTION...
+### Sell settings
+We all need our trades to sell eventually. How will we make any profit if we don't? To sell your trades you have a few settings you can use. You can immediately place a sell order at a specific profit percentage by using `ImmediatelyPlaceSellOrder` and `ImmediatelyPlaceSellOrderAtProfit`. Another way to take your profits is by using the return on investment functionality. The duration is a value in minutes and the profit is a double containing a percentage. This list is used to define constraints such as "Sell when 5 minutes have passed and profit is at 3%". 
 
-| `TransactionFeePercentage` | The transaction fee percentage for the exchange we're using, for Bittrex this is 0,25%. |
-| `AskLastBalance` | Sets the bidding price. A value of 0.0 will use the ask price, 1.0 will use the last price and values between those interpolate between ask and last price. Using the ask price will guarantee quick success in bid, but the bot will also end up paying more then would probably have been necessary. |
-| `ReturnOnInvestment` | A list of duration and profit pairs. The duration is a value in minutes and the profit is a double containing a percentage. This list is used to define constraints such as "Sell when 5 minutes have passed and profit is at 3%". |
+```
+public bool ImmediatelyPlaceSellOrder { get; set; } = false;
+public double ImmediatelyPlaceSellOrderAtProfit { get; set; } = 0.02;
+
+public List<(int Duration, double Profit)> ReturnOnInvestment { get; set; } = new List<ValueTuple<int, double>>()
+{
+    new ValueTuple<int, double>(1440, 0.02),
+};
+```
