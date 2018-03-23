@@ -1,6 +1,6 @@
 There are a few settings you can configure to alter the behavior of the bot. These settings are stored in the `Constants.cs` file in the **Core** project. Azure Functions does not yet support some sort of configuration file that you can use locally and deploy to Azure so for now this will have to do.
 
-### IsDryRunning (bool)
+### IsDryRunning (`bool`)
 
 This variable defines whether or not the bot is performing actual live trades. When dry-running the entire process is handled as it would be in a live scenario, but there is no actual communication with an exchange happening. However, because no actual order IDs are created the whole selling part can't retrieve any orders to check up on. Dry running can mainly be used to check which things would be bought, however the `NotifyOnlyTradeManager` would probably suit this scenario better.
 
@@ -8,7 +8,7 @@ This variable defines whether or not the bot is performing actual live trades. W
 public const bool IsDryRunning = false;
 ```
 
-### BittrexApiKey and BittrexApiSecret (string)
+### BittrexApiKey and BittrexApiSecret (`string`)
 
 The API key and the secret key to use to communicate with Bittrex. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
 
@@ -18,7 +18,7 @@ public const string BittrexApiKey = "";
 public const string BittrexApiSecret = "";
 ```
 
-### BinanceApiKey and BinanceApiSecret (string)
+### BinanceApiKey and BinanceApiSecret (`string`)
 
 The API key and the secret key to use to communicate with Binance. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
 
@@ -33,7 +33,7 @@ public const string BinanceApiSecret = "";
 This section contains the connection string used to connect to the Azure Table Storage used to store the trade data. This is a required section because otherwise the bot doesn't have any place to store our trade data. It also allows you to define names for both the Order table and the Trader table.
 
 ```
-// Azure settings (string)
+// Azure settings (`string`)
 public const string TableStorageConnectionString = "DefaultEndpointsProtocol=https;AccountName=***;AccountKey=***;BlobEndpoint=https://***.blob.core.windows.net/;QueueEndpoint=https://***.queue.core.windows.net/;TableEndpoint=https://***.table.core.windows.net/;FileEndpoint=https://***.file.core.windows.net/;";
 public const string OrderTableName = "orders";
 public const string TraderTableName = "traders";
@@ -48,7 +48,7 @@ public const int MaxNumberOfConcurrentTrades = 2;
 public const double AmountOfBtcToInvestPerTrader = 0.01;
 ```
 
-### Coin blacklist & whitelist and only trade list (List<string>)
+### Coin blacklist & whitelist and only trade list (`List<string>`)
 A list of market names to never trade on and a list of markets we always want to check for trades. You only need to specify the base currency here, because the bot can decide how to format the actual currency depending on the exchange you're going to use. If there is a subset of coins you want to trade you can use the `OnlyTradeList` setting. When there are coins listed here they will be the only coins that will be traded.
 
 ```
@@ -67,11 +67,22 @@ public List<string> OnlyTradeList { get; set; } = new List<string>() {
    "VEN"
 };
 ```
+### Stop-loss options
+There are a few options to limit your losses. You can provide a default stop loss percentage at which point the trade will be abandoned by using the `StopLossPercentage` variable. You can also enable a trailing stop, which starts when the profit percentage set for the `TrailingStopStartingPercentage` variable is reached. For each X percent profit (as defined in the `TrailingStopPercentage` variable) the trailing stop is increased.
+
+```
+// If we go below this profit percentage, we sell immediately.
+public double StopLossPercentage = -0.07;
+
+// Use a trailing stop to lock in your profits.
+// WARNING: This can't be used in combination with ImmediatelyPlaceSellOrder.
+public bool EnableTrailingStop = true;
+public double TrailingStopStartingPercentage = 0.02;
+public double TrailingStopPercentage = 0.05;
+```
 
 UNDER CONSTRUCTION...
 
-| `MaxNumberOfConcurrentTrades` | The maximum number of concurrent trades the trader will perform. |
-| `AmountOfBtcToInvestPerTrader` | The amount of BTC each trader has at its disposal to invest. |
 | `TransactionFeePercentage` | The transaction fee percentage for the exchange we're using, for Bittrex this is 0,25%. |
 | `StopLossPercentage` | The amount of profit at which we mitigate our losses and stop a trade (e.g. `-0.03` for a loss of 3%). |
 | `MinimumAmountOfVolume` | Setting this to `0` means we will not look at volume and only look at our `AlwaysTradeList`. Setting this to any value higher than `0` means we will get a list of markets currently trading a volume above this value and analyze those for buy signals. |
