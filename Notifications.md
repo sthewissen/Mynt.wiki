@@ -2,7 +2,7 @@ You can send/receive notifications using an implementation of the `INotification
 
 ## Only send notifications?
 
-A new `NotifyOnlyTradeManager` was added to the `develop` branch recently. This does not keep track of any of the trades and simply notifies you of opportunities signaled by the strategy you're using. That way you can decide for yourself if you want to use one of the signals the bot is giving.
+A new `NotifyOnlyTradeManager` was added recently. This does not keep track of any of the trades and simply notifies you of opportunities signalled by the strategy you're using. That way you can decide for yourself if you want to use one of the signals the bot is giving.
 
 ## Supported notification providers
 
