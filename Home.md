@@ -5,6 +5,14 @@ Welcome to the Mynt wiki! This wiki contains additional development information 
 ## Main features
 - Comes with 25 built-in indicators
 - Create your own strategies using indicators and price data
+- Runs on multiple platforms
+   - Azure Functions
+   - Console app
+   - Windows service
+- Supports multiple data storage engines
+   - Azure Table Storage
+   - SQL Server
+   - SQLite
 - Supports multiple exchanges
    - Binance
    - Bitfinex
