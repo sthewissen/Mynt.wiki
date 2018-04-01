@@ -2,6 +2,15 @@
 
 Welcome to the Mynt wiki! This wiki contains additional development information and links to important information regarding the Mynt trade bot. Missing something in this wiki? Let us know through an issue and we will see if we can sort it out.
 
+## Main features
+- Comes with 25 built-in indicators
+- Create your own strategies using indicators and price data
+- Supports multiple exchanges
+   - Binance
+   - Bitfinex
+   - Bittrex
+   - Poloniex
+
 ## Table of contents
 
 * [Installation (Azure)](https://github.com/sthewissen/Mynt/wiki/Installation-(Azure))
