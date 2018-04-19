@@ -19,7 +19,7 @@ Welcome to the Mynt wiki! This wiki contains additional development information 
    - Bitfinex
    - Bittrex
    - Poloniex
-- Notifies you about your trades
+- Ability to send notifications about your trades
    - Slack
    - Telegram
    - Discord
