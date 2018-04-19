@@ -4,6 +4,7 @@ Welcome to the Mynt wiki! This wiki contains additional development information 
 
 ## Main features
 - Comes with 25 built-in indicators
+- Comes with 50 built-in strategies
 - Create your own strategies using indicators and price data
 - Runs on multiple platforms
    - Azure Functions
