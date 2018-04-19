@@ -49,9 +49,9 @@ There are a few settings you can configure to alter the behavior of the bot. The
 }
 ```
 
-### ApiKey and ApiSecret (`string`)
+### Exchange, ApiKey, ApiSecret and PassPhrase
 
-The API key and the secret key to use to communicate with Bittrex. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
+The exchange you want to use. For a lot of the private endpoints (such as placing orders) you will also need to provide an API key and the secret key to use to communicate with the exchange of your choosing. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
 
 ```
 // Bittrex settings
