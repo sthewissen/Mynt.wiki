@@ -6,6 +6,10 @@ At the heart of this bot sit the strategies. These are all implementations of th
 
 Within this preparation method you are free to use any type of indicator you want to determine what action to take at a specific moment in time.
 
+#### Signal candle
+
+Each strategy has to implement the `GetSignalCandle` method. This method can be used when determining a buying price by setting the `BuyInPriceStrategy` setting to `SignalCandleClose`.
+
 ## Sample strategy
 ```csharp
 public class SmaCrossover : BaseStrategy
@@ -41,7 +45,7 @@ public class SmaCrossover : BaseStrategy
         }
     }
 
-    public override TradeAdvice GetSignalCandle(List<Candle> candles)
+    public override Candle GetSignalCandle(List<Candle> candles)
     {
         return Prepare(candles).LastOrDefault();
     }
