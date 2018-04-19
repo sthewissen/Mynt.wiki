@@ -11,4 +11,6 @@ The backtester enables you to either test a single strategy on all the coins you
 To ensure that each strategy is tested equal there are a few rules imposed on how the backtest runs its tests:
 
 - Each trade is done with a fixed stake amount changeable through the settings (default: 0.1 BTC).
-- 
+- When a buy signal is given, the next sell signal is used as the exit.
+- Profit is calculated based on the close of the buy candle and the sell candle.
+- Other bot settings such as stop losses, ROI settings are ignored.
