@@ -1,4 +1,4 @@
-All indicators use a .NET wrapper of the [TA-Lib library](https://www.ta-lib.org/). They are implemented as extension methods on `List<Candle>`. These candles can be used for every type of technical analysis because they also contain high, low, close, open and volume indicators for that moment in time. Not all indicators that are present in TA-Lib are implemented however. You can always submit a PR for a new indicator if you need it.
+All indicators use a .NET wrapper of the [TA-Lib library](https://www.ta-lib.org/). They are implemented as extension methods on `List<Candle>`. These candles can be used for every type of technical analysis because they also contain high, low, close, open and volume indicators for that moment in time. Not all indicators that are present in TA-Lib are implemented in Mynt yet. You can always submit a PR for a new indicator if you need it.
 
 ## List of supported indicators
 
