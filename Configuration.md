@@ -48,10 +48,13 @@ There are a few settings you can configure to alter the behavior of the bot. The
   }
 }
 ```
+# Exchange settings
 
 #### Exchange, ApiKey, ApiSecret and PassPhrase
 
 The exchange you want to use. For a lot of the private endpoints (such as placing orders) you will also need to provide an API key and the secret key to use to communicate with the exchange of your choosing. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
+
+# Data storage settings
 
 #### AzureTableStorageConnectionString
 
@@ -65,6 +68,8 @@ The connection string used to connect to the SQL Server database used to store t
 
 The connection string used to connect to the Sqlite database used to store the trade data. One of these connection strings is required because otherwise the bot doesn't have any place to store our trade data.
 
+# Notification settings
+
 #### TelegramBotToken and TelegramChatId
 
 These settings are related to the notification manager you use. When configuring a Telegram notification manager you will need to provide these two settings. Information about how to set up a Telegram bot is available on the Telegram website.
@@ -76,6 +81,8 @@ These settings are related to the notification manager you use. When configuring
 #### SlackWebhookUrl
 
 This setting is related to the notification manager you use. When configuring a Slack notification manager you will need to provide this setting. Information about how to set up a Slack webhook is available on the Slack website.
+
+# Trade settings
 
 #### MaxNumberOfConcurrentTrades
 
