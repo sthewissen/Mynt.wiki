@@ -86,11 +86,11 @@ This setting is related to the notification manager you use. When configuring a 
 
 #### MaxNumberOfConcurrentTrades
 
-Decides how many trader instances you want to be running simultaneously. Each of these traders uses the `AmountOfBtcToInvestPerTrader` defined as it's starting budget for trading. Each trader will take the given amount off your stack and trade with that amount in its own bubble. That way none of your other funds are touched.
+Decides how many trader instances you want to be running simultaneously. Each of these traders uses the `AmountToInvestPerTrader` defined as it's starting budget for trading. Each trader will take the given amount off your stack and trade with that amount in its own bubble. That way none of your other funds are touched.
 
-#### AmountOfBtcToInvestPerTrader
+#### AmountToInvestPerTrader
 
-How many each trader should use as its stake amount.
+How much of the `QuoteCurrency` each trader should use as its stake amount.
 
 #### CancelUnboughtOrdersEachCycle
 Buy orders that aren't filled at the next buy cycle can be cancelled automatically.
@@ -115,7 +115,9 @@ There are a few settings related to placing your buy order. Depending on the cho
 * **Signal candle close** - Uses the close of the signal candle defined by the strategy as buy price.
 
 #### ProfitStrategy
-
+Defines what should be done with any profit that was made.
+* **Set aside** - Profit is left alone, each trader will only use the amount specified in `AmountToInvestPerTrader`.
+* **Reinvest** - Profit that was made will be used in the next trade. Each trader has it's own pool of money that it manages which will be used.
 
 #### ReturnOnInvestment
 Another way to take profits is by using the return on investment functionality. The duration is a value in minutes and the profit is a double containing a percentage. This list is used to define constraints such as "Sell when 5 hours have passed and profit is at 3%". You can define as many of these as you want and they will be processed in the order they're listed. **As soon as a stop loss percentage is set (either by using a trailing stop or by using `PlaceFirstStopAtSignalCandleLow`) this setting will be ignored.**
