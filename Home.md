@@ -2,6 +2,14 @@
 
 Welcome to the Mynt wiki! This wiki contains additional development information and links to important information regarding the Mynt trade bot. Missing something in this wiki? Let us know through an issue and we will see if we can sort it out.
 
+## Donating to support further development
+
+Finding this useful? Consider a donation!
+
+[![Donate with Bitcoin](https://en.cryptobadges.io/badge/small/13myncc3ie6iGjSmJHCdzahwaKizX7NBB1)](https://en.cryptobadges.io/donate/13myncc3ie6iGjSmJHCdzahwaKizX7NBB1)
+
+[![Donate with Ethereum](https://en.cryptobadges.io/badge/small/0x4398c958468bEDB41DdEF4C297eB543c6d26f440)](https://en.cryptobadges.io/donate/0x4398c958468bEDB41DdEF4C297eB543c6d26f440)
+
 ## Main features
 - Comes with 25 built-in indicators
 - Comes with 50 built-in strategies
