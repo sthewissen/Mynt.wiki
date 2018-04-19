@@ -1,14 +1,56 @@
-There are a few settings you can configure to alter the behavior of the bot. These settings are stored in the `Constants.cs` file in the **Core** project. Azure Functions does not yet support some sort of configuration file that you can use locally and deploy to Azure so for now this will have to do.
+There are a few settings you can configure to alter the behavior of the bot. These settings are stored in the configuration files in the various runtime projects. A sample of the configuration file for the Azure Functions runtime can be found below.
 
-### IsDryRunning (`bool`)
+```json
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "",
+    "AzureWebJobsDashboard": "",
 
-This variable defines whether or not the bot is performing actual live trades. When dry-running the entire process is handled as it would be in a live scenario, but there is no actual communication with an exchange happening. However, because no actual order IDs are created the whole selling part can't retrieve any orders to check up on. Dry running can mainly be used to check which things would be bought, however the `NotifyOnlyTradeManager` would probably suit this scenario better.
+    // THIS IS NEEDED FOR AZURE FUNCTIONS TO...WELL...FUNCTION...
+    "BindingRedirects": "[ { \"ShortName\": \"Newtonsoft.Json\", \"RedirectToVersion\": \"11.0.0.0\", \"PublicKeyToken\": \"30ad4fe6b2a6aeed\" } ]",
 
+    "Exchange": "Binance", // or 0, look @ Exchange enum
+    "ApiKey": "KeyValue",
+    "ApiSecret": "SecretValue",
+    "PassPhrase": "PassPhrase",
+
+    "AzureTableStorageConnectionString": "",
+    "SqlServerConnectionString": "",
+    "SqliteConnectionString": "",
+
+    "TelegramBotToken": "",
+    "TelegramChatId": "",
+    "DiscordWebhookId": "",
+    "DiscordWebhookToken": "",
+    "SlackWebhookUrl": "",
+
+    "MaxNumberOfConcurrentTrades": 2,
+    "AmountOfBtcToInvestPerTrader": 0.01,
+    "TransactionFeePercentage": 0.0025,
+    "StopLossPercentage": -0.07,
+    "ImmediatelyPlaceSellOrder": false,
+    "ImmediatelyPlaceSellOrderAtProfit": 0.02,
+    "EnableTrailingStop": true,
+    "TrailingStopStartingPercentage": 0.02,
+    "TrailingStopPercentage": 0.05,
+    "CancelUnboughtOrdersEachCycle": true,
+    "PlaceFirstStopAtSignalCandleLow": false,
+    "MinimumAmountOfVolume": 300,
+    "BuyInPriceStrategy": "SignalCandleClose",
+    "AskLastBalance": 0.2,
+    "BuyInPricePercentage": 0.005,
+    "ProfitStrategy":"Reinvest",
+    "ReturnOnInvestment": "[{\"Duration\":300,\"Profit\":0.05},{\"Duration\":600,\"Profit\":0.02}]",
+    "QuoteCurrencies": "[\"BTC\"]",
+    "MarketBlackList": "[\"TRX\", \"XVG\"]",
+    "OnlyTradeList": "[\"ETH\", \"LTC\"]",
+    "AlwaysTradeList": "[\"ETH\", \"LTC\"]"
+  }
+}
 ```
-public const bool IsDryRunning = false;
-```
 
-### BittrexApiKey and BittrexApiSecret (`string`)
+### ApiKey and ApiSecret (`string`)
 
 The API key and the secret key to use to communicate with Bittrex. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
 
