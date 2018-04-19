@@ -53,32 +53,17 @@ There are a few settings you can configure to alter the behavior of the bot. The
 
 The exchange you want to use. For a lot of the private endpoints (such as placing orders) you will also need to provide an API key and the secret key to use to communicate with the exchange of your choosing. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
 
-```
-// Bittrex settings
-public const string BittrexApiKey = "";
-public const string BittrexApiSecret = "";
-```
+### AzureTableStorageConnectionString
 
-### BinanceApiKey and BinanceApiSecret (`string`)
+The connection string used to connect to the Azure Table Storage used to store the trade data. One of these connection strings is required because otherwise the bot doesn't have any place to store our trade data.
 
-The API key and the secret key to use to communicate with Binance. Please make sure that you have withdrawal permissions disabled for the API keys you put in here. No external tool should ever be trusted with any withdrawal privileges. Luckily our source code is available here for you to look at 😎
+### SqlServerConnectionString
 
-```
-// Binance settings
-public const string BinanceApiKey = "";
-public const string BinanceApiSecret = "";
-```
+The connection string used to connect to the SQL Server database used to store the trade data. One of these connection strings is required because otherwise the bot doesn't have any place to store our trade data.
 
-### Azure-related settings
+### SqliteConnectionString
 
-This section contains the connection string used to connect to the Azure Table Storage used to store the trade data. This is a required section because otherwise the bot doesn't have any place to store our trade data. It also allows you to define names for both the Order table and the Trader table.
-
-```
-// Azure settings (`string`)
-public const string TableStorageConnectionString = "DefaultEndpointsProtocol=https;AccountName=***;AccountKey=***;BlobEndpoint=https://***.blob.core.windows.net/;QueueEndpoint=https://***.queue.core.windows.net/;TableEndpoint=https://***.table.core.windows.net/;FileEndpoint=https://***.file.core.windows.net/;";
-public const string OrderTableName = "orders";
-public const string TraderTableName = "traders";
-```
+The connection string used to connect to the Sqlite database used to store the trade data. One of these connection strings is required because otherwise the bot doesn't have any place to store our trade data.
 
 ### Trader settings
 Decides how many trader instances you want to be running simultaneously. It also defines how many each trader should use as its stake amount. Each trader will take the given amount off your stack and trade with that amount in its own bubble. That way none of your other funds are touched. Buy orders that aren't filled at the next buy cycle can be cancelled automatically.
