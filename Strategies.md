@@ -8,7 +8,7 @@ Within this preparation method you are free to use any type of indicator you wan
 
 #### Signal candle
 
-Each strategy has to implement the `GetSignalCandle` method. This method can be used when determining a buying price by setting the `BuyInPriceStrategy` setting to `SignalCandleClose`.
+Each strategy has to implement the `GetSignalCandle()` method. This method can be used when determining a buying price by setting the `BuyInPriceStrategy` setting to `SignalCandleClose`.
 
 ## Sample strategy
 ```csharp
