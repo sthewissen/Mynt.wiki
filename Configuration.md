@@ -7,10 +7,9 @@ There are a few settings you can configure to alter the behavior of the bot. The
     "AzureWebJobsStorage": "",
     "AzureWebJobsDashboard": "",
 
-    // THIS IS NEEDED FOR AZURE FUNCTIONS TO...WELL...FUNCTION...
     "BindingRedirects": "[ { \"ShortName\": \"Newtonsoft.Json\", \"RedirectToVersion\": \"11.0.0.0\", \"PublicKeyToken\": \"30ad4fe6b2a6aeed\" } ]",
 
-    "Exchange": "Binance", // or 0, look @ Exchange enum
+    "Exchange": "Binance",
     "ApiKey": "KeyValue",
     "ApiSecret": "SecretValue",
     "PassPhrase": "PassPhrase",
