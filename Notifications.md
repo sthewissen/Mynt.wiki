@@ -1,10 +1,10 @@
 You can send/receive notifications using an implementation of the `INotificationManager` interface. To implement your own custom notifications such as e.g. receiving an e-mail you can implement the `INotificationManager` interface and pass it into the `GenericTradeManager` instance within the `BuyTimer` and `SellTimer` Azure Function.
 
-## Only send notifications?
+### Only send notifications?
 
 A new `NotifyOnlyTradeManager` was added recently. This does not keep track of any of the trades and simply notifies you of opportunities signalled by the strategy you're using. That way you can decide for yourself if you want to use one of the signals the bot is giving.
 
-## Supported notification providers
+### Supported notification providers
 
 Supported notifications are:
 
