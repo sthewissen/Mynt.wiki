@@ -104,7 +104,8 @@ There are a few options to limit your losses. You can provide a default stop los
 You can immediately place a sell order at a specific profit percentage by using `ImmediatelyPlaceSellOrder` and `ImmediatelyPlaceSellOrderAtProfit`. This means that as soon as the buy order was filled, a sell order will be placed and will remain in place until it is filled.
 
 #### OnlySellOnStrategySignals
-When you want to fully rely on your strategy for sell signals you can enable this setting. That way the bot does not use any stops, ROI or other trade exiting mechanisms the bot supports. **Warning:** Pay attention that you use a strategy that actually provides sell signals or you might get stuck in trades forever!
+When you want to fully rely on your strategy for sell signals you can enable this setting. That way the bot does not use any stops, ROI or other trade exiting mechanisms the bot supports. 
+> **Warning:** Pay attention that you use a strategy that actually provides sell signals or you might get stuck in trades forever!
 
 #### EnableTrailingStop, TrailingStopStartingPercentage and TrailingStopPercentage
 The bot supports a trailing stop, which starts when the profit percentage set for the `TrailingStopStartingPercentage` variable is reached. For each X percent profit (as defined in the `TrailingStopPercentage` variable) the trailing stop is increased. 
