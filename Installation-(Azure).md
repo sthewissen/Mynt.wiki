@@ -47,6 +47,6 @@ One setting that you have to add for the bot to work is the `BindingRedirects` s
 [ { "ShortName": "Newtonsoft.Json", "RedirectToVersion": "11.0.0.0", "PublicKeyToken": "30ad4fe6b2a6aeed" } ]
 ```
 
-Another required setting is the `Exchange` you want to use. These have to be paired with the appropriate `ApiKey`, `ApiSecret` and `PassPhrase`. Set these to the values you received from the exchange you're using. The available exchanges are listed in the `Exchange` enumeration in the project.
+Another required setting is the `Exchange` you want to use. These have to be paired with the appropriate `ApiKey`, `ApiSecret` and `PassPhrase`. Set these to the values you received from the exchange you're using. Not all exchanges need a `PassPhrase`, so set it to a dummy value if you don't receive this from your exchange. The available exchanges are listed in the `Exchange` enumeration in the project.
 
 ![](https://raw.githubusercontent.com/sthewissen/Mynt/master/img/azure_settings2.png)
