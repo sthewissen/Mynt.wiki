@@ -2,6 +2,8 @@ The primary way to run the Mynt bot is by hosting it on Windows Azure. This is h
 
 ![](https://github.com/sthewissen/Mynt/blob/master/img/azure_frontpage.png?raw=true)
 
+# Installation
+
 ## Creating the Azure resources for Mynt
 
 When your account is activated you can visit the [Azure Portal](https://portal.azure.com) and start using your subscription! To run the Mynt bot it is advised to run it in a **Resource Group**. This is a grouping that enables you to separate different things you're running in Azure into logical groups.
@@ -21,16 +23,30 @@ Hit the add button in your Resource Group and add a **Functions App**. When crea
 
 ![](https://github.com/sthewissen/Mynt/blob/master/img/azure_createfunctionsapp.png?raw=true)
 
-## Configuring Mynt to use your Azure resources
-
-> **Note:** Configuration is currently being reworked to be able to dynamically set variables from the Azure Portal instead of hard-coding them in the Constants.cs file.
-
-This is pretty simple. The only thing you need to do is to set the `TableStorageConnectionString` in the `Constants.cs` file. You can get this string from your **Storage Account** in Azure by clicking **Access Keys** and copying the first key in there.
-
-![](https://github.com/sthewissen/Mynt/blob/master/img/azure_setting.png?raw=true)
-
 ## Publishing Mynt to Azure
 
 I'm no fan of letting people **right click > Publish** in Visual Studio, however it is one of the simpler methods of deploying an Azure Functions project. Simply login to your Azure subscription and select an existing Azure Functions app. Then the only thing that is left is to click **Publish**.
 
 ![](https://github.com/sthewissen/Mynt/blob/master/img/azure_vspublish.png?raw=true)
+
+# Configuration
+When running on Azure you do not have a configuration file at your disposal. In the project there is a `local.settings.json` file available that holds your settings but when deployed to Azure this file is no longer used. Instead the **Application Settings** part of the Azure Functions hub is used to store your settings. You can reach this by going to your _Azure Functions > Platform Features > Application Settings_.
+
+![](https://raw.githubusercontent.com/sthewissen/Mynt/master/img/azure_appsettings.png)
+
+## Adding settings
+When you get to the application settings you see a list of current available settings. This is where you manually have to add the settings that you have set in your `local.settings.json`.
+
+> Not all the settings you have in your `local.settings.json` need to be added here. You only need to specify the settings that you want to change from the default values provided in the Options classes throughout the project.
+
+## Required settings
+
+One setting that you have to add for the bot to work is the `BindingRedirects` setting. Set it to the following value:
+
+```json
+[ { "ShortName": "Newtonsoft.Json", "RedirectToVersion": "11.0.0.0", "PublicKeyToken": "30ad4fe6b2a6aeed" } ]
+```
+
+Another required setting is the `Exchange` you want to use. These have to be paired with the appropriate `ApiKey`, `ApiSecret` and `PassPhrase`. Set these to the values you received from the exchange you're using. The available exchanges are listed in the `Exchange` enumeration in the project.
+
+![](https://raw.githubusercontent.com/sthewissen/Mynt/master/img/azure_settings2.png)
