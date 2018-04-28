@@ -14,3 +14,17 @@ To ensure that each strategy is tested equal there are a few rules imposed on ho
 - When a buy signal is given, the next sell signal is used as the exit.
 - Profit is calculated based on the close of the buy candle and the sell candle.
 - Other bot settings such as stop losses, ROI settings are ignored.
+
+### Configuration
+
+The backtester contains an `appsettings.json` file that lets you specify which coins should be used for backtesting and which exchange the data you want to use has to come from. It also lets you define a stakeamount which is the amount of the quote currency that will be used for each simulated trade.
+
+```json
+{
+  "Exchange": "Binance",
+  "ApiKey": "KeyValue",
+  "ApiSecret": "SecretValue",
+  "StakeAmount": 0.1,
+  "Coins": [ "NEOBTC", "OMGBTC", "LTCBTC", "ETHBTC", "VENBTC" ]
+}
+```
