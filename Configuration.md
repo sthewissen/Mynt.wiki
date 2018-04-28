@@ -24,6 +24,8 @@ There are a few settings you can configure to alter the behavior of the bot. The
     "DiscordWebhookToken": "",
     "SlackWebhookUrl": "",
 
+    "DefaultStrategy": "TheScalper",
+
     "MaxNumberOfConcurrentTrades": 2,
     "AmountOfBtcToInvestPerTrader": 0.01,
     "TransactionFeePercentage": 0.0025,
@@ -84,6 +86,9 @@ These settings are related to the notification manager you use. When configuring
 This setting is related to the notification manager you use. When configuring a Slack notification manager you will need to provide this setting. Information about how to set up a Slack webhook is available on the Slack website.
 
 # Trade settings
+
+#### DefaultStrategy
+You can decide which strategy to use from the configuration. Use the classname for the strategy you want to use in this setting. If no strategy is provided the default value set in for the `TradeManager` you're using in the Azure Functions or local runtime is used.
 
 #### MaxNumberOfConcurrentTrades
 
