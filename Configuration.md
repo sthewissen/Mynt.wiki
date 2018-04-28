@@ -42,7 +42,7 @@ There are a few settings you can configure to alter the behavior of the bot. The
     "BuyInPricePercentage": 0.005,
     "ProfitStrategy":"Reinvest",
     "ReturnOnInvestment": "[{\"Duration\":300,\"Profit\":0.05},{\"Duration\":600,\"Profit\":0.02}]",
-    "QuoteCurrencies": "[\"BTC\"]",
+    "QuoteCurrency": "BTC",
     "MarketBlackList": "[\"TRX\", \"XVG\"]",
     "OnlyTradeList": "[\"ETH\", \"LTC\"]",
     "AlwaysTradeList": "[\"ETH\", \"LTC\"]"
