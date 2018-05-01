@@ -25,6 +25,8 @@ public class SmaCrossover : BaseStrategy
 
             var sma12 = candles.Sma(12);
             var sma26 = candles.Sma(26);
+            var crossOver = sma12.Crossover(sma26);
+            var crossUnder = sma12.Crossunder(sma26);
 
             for (int i = 0; i < candles.Count; i++)
             {
@@ -32,10 +34,10 @@ public class SmaCrossover : BaseStrategy
                 if (i == 0)
                     result.Add(TradeAdvice.Hold);
                 // When the fast SMA moves above the slow SMA, we have a positive cross-over
-                else if (sma12[i] > sma26[i] && sma12[i - 1] < sma26[i])
+                else if (crossOver[i])
                     result.Add(TradeAdvice.Buy);
                 // When the slow SMA moves above the fast SMA, we have a negative cross-over
-                else if (sma12[i] < sma26[i] && sma12[i - 1] > sma26[i])
+                else if (crossUnder[i])
                     result.Add(TradeAdvice.Sell);
                 else
                     result.Add(TradeAdvice.Hold);
