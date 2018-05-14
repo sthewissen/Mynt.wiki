@@ -18,7 +18,7 @@ Finding this useful? Consider a donation!
 
 ## Main features
 - Comes with 25 built-in indicators
-- Comes with 50 built-in strategies
+- Comes with a few built-in strategies
 - Create your own strategies using indicators and price data
 - Runs on multiple platforms
    - Azure Functions
