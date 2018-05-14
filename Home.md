@@ -22,6 +22,7 @@ Finding this useful? Consider a donation!
    - Windows service
 - Supports multiple data storage engines
    - Azure Table Storage
+   - Mongo DB
    - SQL Server
    - SQLite
 - Supports multiple exchanges
