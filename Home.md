@@ -39,6 +39,7 @@ Finding this useful? Consider a donation!
 * [Installation (Azure)](https://github.com/sthewissen/Mynt/wiki/Installation-(Azure))
 * [Installation (Local)](https://github.com/sthewissen/Mynt/wiki/Installation-(Local))
 * [Configuration](https://github.com/sthewissen/Mynt/wiki/Configuration)
+* [Exchanges](https://github.com/sthewissen/Mynt/wiki/Exchanges)
 * [Indicators](https://github.com/sthewissen/Mynt/wiki/Indicators)
 * [Strategies](https://github.com/sthewissen/Mynt/wiki/Strategies)
 * [Notifications](https://github.com/sthewissen/Mynt/wiki/Notifications)
