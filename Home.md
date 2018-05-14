@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/sthewissen/Mynt/master/img/myntlogo.png" alt="Mynt" height="200" />
+<img src="https://raw.githubusercontent.com/sthewissen/Mynt/master/img/myntlogo.png" alt="Mynt"  />
 
 Welcome to the Mynt wiki! This wiki contains additional development information and links to important information regarding the Mynt trade bot. Missing something in this wiki? Let us know through an issue and we will see if we can sort it out.
 
