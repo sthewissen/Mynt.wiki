@@ -27,6 +27,7 @@ Finding this useful? Consider a donation!
    - Windows service
 - Supports multiple data storage engines
    - Azure Table Storage
+   - LiteDB
    - Mongo DB
    - SQL Server
    - SQLite
