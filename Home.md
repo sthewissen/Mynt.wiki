@@ -49,8 +49,8 @@ Finding this useful? Consider a donation!
 
 ## Table of contents
 
-* [Installation (Azure)](https://github.com/sthewissen/Mynt/wiki/Installation-(Azure))
-* [Installation (Local)](https://github.com/sthewissen/Mynt/wiki/Installation-(Local))
+* [Installation (Azure)](https://github.com/sthewissen/Mynt/wiki/Cloud-installation-on-Azure)
+* [Installation (Local)](https://github.com/sthewissen/Mynt/wiki/Local-installation-using-SQL-Express-and-IIS-Express)
 * [Configuration](https://github.com/sthewissen/Mynt/wiki/Configuration)
 * [Exchanges](https://github.com/sthewissen/Mynt/wiki/Exchanges)
 * [Indicators](https://github.com/sthewissen/Mynt/wiki/Indicators)
