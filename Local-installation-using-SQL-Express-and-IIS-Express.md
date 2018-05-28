@@ -70,4 +70,12 @@ Open the `appsettings.json` file in the **Mynt.AspNetCore.Host** project. There 
 Replace **YOUR_SQL_SERVER_NAME** with your SQL Express Server's name. Adjust the **Initial Catalog** to the correct value if you did not name your database Mynt.
 
 ## Publishing
-Under construction.
+In **Mynt.AspNetCore.Host** you can choose between two modes.
+`<TargetFrameworks>netcoreapp2.0;net471</TargetFrameworks>`
+
+1.  To edit this you have right click the Mynt.AspNetCore.Host project and then click **Mynt.AspNetCore.Host edit**.
+
+2.  Choose one of them but you can run both target frameworks on Windows. 
+
+3.  Right click on Mynt.AspNetCore.Host and click **Publish**. Select your target folder. You may have to create a profile which includes the target folder.
+![1](https://user-images.githubusercontent.com/5329006/40143367-8107dad0-595b-11e8-9600-fed6abe250f8.png)
