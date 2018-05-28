@@ -37,15 +37,10 @@ You also can install it directly from within Windows:
 
 2. Within the new folder, create a logs folder to hold ASP.NET Core Module stdout logs when stdout logging is enabled. If the app is deployed with a logs folder in the payload, skip this step. For instructions on how to enable MSBuild to create the logs folder automatically when the project is built locally, see the Directory structure topic.
 
-3. In IIS Manager, open the server's node in the Connections panel. Right-click the Sites folder. Select Add Website from the contextual menu.
+3. In IIS Manager, open the server's node in the **Connections** panel. Right-click the **Sites** folder. Select **Add Website** from the context menu.
 
-4. Provide a Site name and set the Physical path to the app's deployment folder. Provide the Binding configuration and create the website by selecting OK:
+4. Provide a site name and set the physical path to the app's deployment folder. Provide the Binding configuration and create the website by clicking OK:
 ![add-website-ws2016](https://user-images.githubusercontent.com/5329006/40269032-a50516a4-5b78-11e8-80f9-cee0e9ef04a8.png)
-
-> Very important if your ip is set to localhost you have to place a adress into hostname as example **mynt.bot.com** in case of this you have to edit you local host file. for this goto and open the host file.
-`C:\Windows\System32\drivers\etc`
-In the host file you have to add now this line.
-`	127.0.0.1       mynt.bot.com`
 
 ## Create a database in SQL Server Express
 Just add an empty database to your SQL Server Express instance. This guide assumes you've named it Mynt. You can leave the database empty because Mynt will take care of setting up the tables as soon as it is up and running.
